@@ -35,4 +35,9 @@ jobs:
       - name: Upload files to S3
         run: |
           aws s3 cp . s3://project2.jamafrik.store/ --recursive
+      - name: Invalidate CloudFront cache
+        uses: chetan/invalidate-cloudfront-action@v2
+        env:
+          DISTRIBUTION: E3FATG6KNX7PPU
+          PATHS: "/*"
 
